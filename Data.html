@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aliedong@26 - Data, Airtime, SMS, Voice, BECE & WASSCE Checker</title>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f4f6fb;color:#222}
+body.dark{background:#111;color:#eee}
+body.dark .card,body.dark .feat,body.dark .wallet,body.dark .modal-box,body.dark table{background:#1e1e1e;color:#eee}
+body.dark .tab{background:#222;color:#fff;border-color:#444}
+header{background:#0a0a0a;color:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-size:30px;font-weight:900;display:flex;align-items:center;gap:10px}.logo span{color:#ffc107}.logo img{width:70px;height:70px;border-radius:50%;background:#fff;object-fit:contain}
+nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-weight:600;font-size:14px;cursor:pointer}
+.btn-yellow{background:#ffc107;color:#000;padding:9px 16px;border-radius:20px;border:none;font-weight:800;cursor:pointer}
+.btn-white{background:#fff;color:#000;padding:9px 16px;border-radius:20px;border:none;font-weight:700;cursor:pointer}
+.btn-sell{background:#25D366;color:#fff;padding:9px 16px;border-radius:20px;border:none;font-weight:800;cursor:pointer}
+.icon-btn{background:#222;color:#ffc107;border:none;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px;position:relative}
+.notif-count{position:absolute;top:-5px;right:-5px;background:#e60000;color:#fff;font-size:11px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero{background:linear-gradient(135deg,#000,#1a1a1a,#b8860b);color:#fff;padding:45px 5%;text-align:center}
+.hero h1{font-size:34px;line-height:1.2}.hero h1 span{color:#ffc107}
+.hero p{opacity:.9;max-width:650px;margin:12px auto 18px}
+.hero-btn{background:#ffc107;color:#000;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:800;display:inline-block;margin:5px}
+.hero-btn2{background:#fff;color:#000;padding:14px 22px;border-radius:30px;text-decoration:none;font-weight:700;display:inline-block;margin:5px}
+.hero-btn3{background:#25D366;color:#fff;padding:14px 22px;border-radius:30px;text-decoration:none;font-weight:800;display:inline-block;margin:5px}
+.search-box{max-width:500px;margin:18px auto 0;display:flex;gap:8px}
+.search-box input{flex:1;padding:13px;border-radius:25px;border:none;outline:none}
+.search-box button{background:#ffc107;border:none;padding:13px 20px;border-radius:25px;font-weight:800;cursor:pointer}
+.container{max-width:1100px;margin:0 auto;padding:0 5% 40px}
+.tabs{display:flex;gap:8px;justify-content:center;margin:22px 0 10px;flex-wrap:wrap}
+.tab{padding:10px 18px;border-radius:25px;border:2px solid #000;background:#fff;cursor:pointer;font-weight:700;font-size:13px}
+.tab.active{background:#000;color:#ffc107}
+.service-tabs{display:flex;gap:8px;justify-content:center;margin:15px 0;flex-wrap:wrap}
+.service-tabs button{padding:11px 16px;border-radius:20px;border:2px solid #ddd;background:#fff;cursor:pointer;font-weight:700;font-size:13px}
+.service-tabs button.active{background:#ffc107;border-color:#ffc107;color:#000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:18px}
+.card{background:#fff;border-radius:16px;padding:22px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.08);border-top:5px solid #000;position:relative}
+.card.mtn{border-top-color:#ffcc00}.card.telecel{border-top-color:#e60000}.card.at{border-top-color:#0066cc}.card.checker{border-top-color:#0d3aa8}.card.sms{border-top-color:#25D366}.card.airtime{border-top-color:#ff7a00}.card.voice{border-top-color:#9b59b6}
+.card h3{font-size:26px;margin:8px 0}.price{font-size:26px;font-weight:800;margin:12px 0}
+.buy-btn{background:#000;color:#ffc107;border:none;padding:12px;width:100%;border-radius:10px;font-weight:700;cursor:pointer}
+.hot{position:absolute;top:10px;right:10px;background:#e60000;color:#fff;font-size:11px;padding:4px 8px;border-radius:20px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin:35px 0}
+.feat{background:#fff;padding:20px;border-radius:12px;text-align:center}
+.wallet{background:#fff;border-radius:16px;padding:25px}
+.wallet input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin:10px 0}
+.wallet button{background:#25D366;color:#fff;border:none;padding:13px;width:100%;border-radius:10px;font-weight:800;cursor:pointer}
+footer{background:#000;color:#fff;text-align:center;padding:25px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);justify-content:center;align-items:center;z-index:50;padding:15px}
+.modal-box{background:#fff;width:100%;max-width:480px;padding:25px;border-radius:16px;max-height:92vh;overflow:auto}
+.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0}
+.modal-box button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-top:8px}
+.btn-green{background:#25D366;color:#fff}.btn-dark{background:#000;color:#ffc107}.btn-grey{background:#eee;color:#000}.btn-blue{background:#0d3aa8;color:#fff}
+.auth-link{color:#0d3aa8;cursor:pointer;font-weight:700}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.stat{background:#000;color:#fff;padding:16px;border-radius:12px;text-align:center}.stat b{font-size:22px;color:#ffc107;display:block}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:13px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #eee}th{background:#000;color:#ffc107}
+.badge{padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.badge-pending{background:#fff3cd}.badge-done{background:#d4edda}
+.price-row{display:flex;gap:8px;align-items:center;margin:8px 0;background:#f9f9f9;padding:10px;border-radius:10px}
+.price-row input{width:80px;padding:8px}.price-row span{flex:1;font-weight:700}
+.settings-box{background:#fff3cd;padding:15px;border-radius:12px;margin:15px 0;font-size:13px}
+.profile-head{text-align:center}
+.profile-avatar{width:90px;height:90px;border-radius:50%;background:#ffc107;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;margin:0 auto 10px}
+.profile-item{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee;font-size:14px}
+.faq-item{background:#fff;padding:15px;border-radius:12px;margin:8px 0;cursor:pointer}
+.testi{background:#fff;padding:18px;border-radius:12px;text-align:center}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#000;color:#ffc107;padding:12px 20px;border-radius:25px;font-weight:700;z-index:100;display:none}
+.checker-box{background:linear-gradient(135deg,#0d3aa8,#000);color:#fff;padding:22px;border-radius:16px;margin:20px 0;text-align:center}
+.checker-box h3{color:#ffc107}
+.pay-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pay-chip{padding:8px 12px;border-radius:20px;border:2px solid #ddd;background:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.pay-chip.active{background:#ffc107;border-color:#ffc107}
+@media(max-width:600px){.hero h1{font-size:27px}nav a.hide-m{display:none}.logo{font-size:22px}.logo img{width:55px;height:55px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="logo.png" alt="Aliedong@26"> Aliedong<span>@26</span></div>
+  <nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="scrollToId('bundles')">Bundles</a>
+    <a onclick="scrollToId('checker')" class="hide-m">BECE / WASSCE</a>
+    <a onclick="scrollToId('sellHub')">SELL</a>
+    <a onclick="scrollToId('faq')" class="hide-m">FAQ</a>
+    <a onclick="scrollToId('support')">Support</a>
+    <a id="navDashboard" onclick="openDashboard()" style="display:none">Dashboard</a>
+    <a id="navProfile" onclick="openProfile()" style="display:none">Profile</a>
+    <button class="icon-btn" onclick="toggleDark()">🌙</button>
+    <button class="icon-btn" onclick="openNotifications()">🔔<span class="notif-count" id="notifCount">0</span></button>
+    <span id="navUser" style="font-size:13px"></span>
+    <button class="btn-sell" onclick="scrollToId('sellHub')">🏪 SELL</button>
+    <button class="btn-white" id="loginBtn" onclick="showAuth('login')">Login</button>
+    <button class="btn-yellow" id="signupBtn" onclick="showAuth('signup')">Sign Up</button>
+    <button class="btn-yellow" id="logoutBtn" onclick="logout()" style="display:none">Logout</button>
+  </nav>
+</header>
+
+<div id="page-home">
+<section class="hero">
+  <h1>Aliedong@26<br><span>Data • Airtime • SMS • Voice • BECE & WASSCE Checker</span></h1>
+  <p>MTN, Telecel & AirtelTigo bundles + Airtime + SMS + Voice Minutes + BECE / WASSCE Checker PINs. Pay instantly with Paystack — MTN MoMo, Telecel Cash, AT Money, Card or Bank. Delivered in less than 5 minutes.</p>
+  <a href="#bundles" class="hero-btn">Buy Data Now →</a>
+  <a href="#checker" class="hero-btn2">🎓 Buy BECE / WASSCE Checker</a>
+  <a href="#sellHub" class="hero-btn3">🏪 SELL - Create Your Hub</a>
+  <div class="search-box"><input type="text" id="searchInput" placeholder="Search e.g. 5GB, Airtime, BECE, WASSCE, SMS, Voice..." oninput="searchBundles()"><button onclick="searchBundles()">Search</button></div>
+  <p style="margin-top:15px;font-size:13px">⭐ 4.9 | 12,000+ Customers | MoMo: 0532946673 | WhatsApp: 0532946673 | No Expiry</p>
+  <p style="font-size:13px">🔥 Today: <b id="liveOrders">0</b> orders delivered | <b id="liveUsers">0</b> users online | 🏪 <b id="liveHubs">0</b> Retailer Hubs</p>
+  <p style="font-size:12px;margin-top:8px">💳 #1 Payment: Paystack — MTN MoMo • Telecel Cash • AT Money • Visa • Mastercard • Bank Transfer</p>
+</section>
+
+<div class="container" id="bundles">
+  <h2 style="text-align:center">Choose Service</h2>
+  <div class="service-tabs">
+    <button id="srvData" class="active" onclick="setService('Data')">📶 Data</button>
+    <button onclick="setService('Airtime')">📞 Airtime</button>
+    <button onclick="setService('Voice')">🎙️ Voice Minutes</button>
+    <button onclick="setService('SMS')">💬 SMS</button>
+    <button onclick="setService('BECE')">🎓 BECE Checker</button>
+    <button onclick="setService('WASSCE')">🎓 WASSCE Checker</button>
+    <button onclick="setService('TV')">📺 TV</button>
+    <button onclick="setService('Electricity')">💡 Electricity</button>
+  </div>
+  <h3 style="text-align:center" id="serviceTitle">📶 Data Bundles</h3>
+  <div class="tabs" id="networkTabs">
+    <button class="tab active" onclick="showNetwork('mtn',this)">MTN</button>
+    <button class="tab" onclick="showNetwork('telecel',this)">Telecel</button>
+    <button class="tab" onclick="showNetwork('at',this)">AirtelTigo</button>
+    <button class="tab" onclick="showNetwork('all',this)">All</button>
+  </div>
+  <div id="mtn-grid" class="grid"></div>
+  <div id="telecel-grid" class="grid" style="display:none"></div>
+  <div id="at-grid" class="grid" style="display:none"></div>
+  <div id="all-grid" class="grid" style="display:none"></div>
+  <p id="noResult" style="text-align:center;display:none;padding:20px">No item found.</p>
+  <p id="hubNote" style="text-align:center;font-size:13px;color:#0d3aa8;display:none;margin-top:10px">🏪 You are buying from a Retailer Hub.</p>
+</div>
+
+<div class="container" id="checker">
+  <div class="checker-box">
+    <h3>🎓 BECE & WASSCE Results Checker PINs — Instant Delivery</h3>
+    <p style="font-size:14px;opacity:.9;margin:8px 0">Buy checker PIN, get PIN + Serial via SMS & WhatsApp instantly. Check results at eresults.waecgh.org</p>
+    <p style="font-size:13px">BECE Checker: <b style="color:#ffc107">GH₵ 15</b> | WASSCE Checker: <b style="color:#ffc107">GH₵ 20</b> | 2x WASSCE: <b style="color:#ffc107">GH₵ 38</b></p>
+    <button onclick="setService('BECE');scrollToId('bundles')" style="background:#ffc107;color:#000;padding:12px 22px;border:none;border-radius:25px;font-weight:800;cursor:pointer;margin-top:10px">Buy BECE Checker</button>
+    <button onclick="setService('WASSCE');scrollToId('bundles')" style="background:#fff;color:#000;padding:12px 22px;border:none;border-radius:25px;font-weight:800;cursor:pointer;margin-top:10px">Buy WASSCE Checker</button>
+  </div>
+</div>
+
+<div class="container" id="sellHub">
+  <div class="wallet" style="background:#000;color:#fff;text-align:center">
+    <h3 style="color:#ffc107">🏪 SELL ON Aliedong@26 — Create Your Own Hub</h3>
+    <p style="font-size:14px;opacity:.9">Create your own shop, set your own prices, sell data & make profit. No capital needed.</p>
+    <input type="text" id="hubName" placeholder="Your Hub Name e.g. Kwame Data Hub" style="color:#000">
+    <input type="text" id="hubPhone" placeholder="Your WhatsApp Number e.g. 053xxxxxxx" style="color:#000">
+    <input type="number" id="hubMarkup" placeholder="Your Extra Profit e.g. 1" style="color:#000" value="1">
+    <button onclick="createHub()">Create My Hub - FREE</button>
+    <button onclick="openHubDashboard()" style="background:#ffc107;color:#000;margin-top:8px">📊 Open My Hub Dashboard</button>
+    <p id="hubResult" style="font-size:13px;margin-top:10px;color:#ffc107"></p>
+    <div id="myHubBox" style="display:none;background:#fff;color:#000;padding:15px;border-radius:12px;margin-top:12px;text-align:left">
+      <b>Your Hub:</b> <span id="myHubName"></span><br>
+      <b>Your Link:</b> <span id="myHubLink"></span><br>
+      <b>Your Profit per Sale:</b> GH₵ <span id="myHubProfit"></span><br>
+      <b>Your Hub Sales:</b> <span id="myHubSales">0</span> | <b>Earnings:</b> GH₵ <span id="myHubEarnings">0</span>
+      <button onclick="copyHubLink()" style="background:#ffc107;color:#000;margin-top:8px">Copy My Hub Link</button>
+      <button onclick="openHubDashboard()" style="background:#000;color:#ffc107;margin-top:8px">Fix My Prices → Dashboard</button>
+    </div>
+  </div>
+</div>
+
+<div class="container" id="how">
+  <h2 style="text-align:center">Why Choose Aliedong@26?</h2>
+  <div class="features">
+    <div class="feat"><b>⚡ Instant Delivery</b><br><span>Data, Airtime, Voice, SMS & Checker PINs in under 5 mins.</span></div>
+    <div class="feat"><b>🏪 Sell & Earn</b><br><span>Create your hub, set your prices, earn on every sale.</span></div>
+    <div class="feat"><b>💳 #1 Paystack</b><br><span>MTN MoMo, Telecel Cash, AT Money, Card, Bank Transfer via Paystack.</span></div>
+    <div class="feat"><b>🛡️ Trusted</b><br><span>12,000+ happy customers. Secure Paystack payment.</span></div>
+  </div>
+  <div class="wallet">
+    <h3>💳 Fund Wallet / Check Balance</h3>
+    <p style="color:#666;font-size:14px">Send MoMo to <b>0532946673</b> (Aliedong@26) • Balance: <b id="walletBalance">GH₵ 0.00</b></p>
+    <p style="font-size:12px;color:#666">#1 Payment is Paystack (Auto, 24/7, like betting sites). Wallet & WhatsApp also available.</p>
+    <input type="text" id="walletPhone" placeholder="Enter your phone number">
+    <input type="number" id="walletAmount" placeholder="Amount to fund e.g. 50">
+    <button onclick="fundWallet()">Fund Wallet with MoMo</button>
+    <button onclick="window.open('https://wa.me/233532946673?text='+encodeURIComponent('Hello Aliedong@26, I want to check my wallet balance. My number is '+document.getElementById('walletPhone').value),'_blank')" style="background:#000;color:#ffc107;margin-top:8px">Check Balance on WhatsApp</button>
+  </div>
+</div>
+
+<div class="container" id="referral">
+  <div class="wallet" style="background:#000;color:#fff">
+    <h3 style="color:#ffc107">🎁 Refer & Earn</h3>
+    <p style="font-size:14px;opacity:.9">Share your link. Earn GH₵1 for every friend who buys.</p>
+    <input type="text" id="referLink" readonly value="https://aliedong26.com?ref=ALIEDONG26">
+    <button onclick="copyRefer()">Copy Referral Link</button>
+    <p style="font-size:13px;margin-top:10px">Earnings: <b id="referEarn">GH₵ 0.00</b> | Friends: <b id="referCount">0</b></p>
+  </div>
+</div>
+
+<div class="container" id="faq">
+  <h2 style="text-align:center">FAQ</h2>
+  <div class="faq-item" onclick="toggleFaq(this)"><b>How fast is delivery? +</b><span style="display:none;font-size:14px;color:#666">Under 5 minutes. Checker PINs via SMS + WhatsApp instantly.</span></div>
+  <div class="faq-item" onclick="toggleFaq(this)"><b>How do I use BECE / WASSCE Checker? +</b><span style="display:none;font-size:14px;color:#666">After purchase you get PIN + Serial. Go to eresults.waecgh.org, enter Index Number, Exam Type, Year, PIN and Serial.</span></div>
+  <div class="faq-item" onclick="toggleFaq(this)"><b>What payment methods do you accept? +</b><span style="display:none;font-size:14px;color:#666">#1 Paystack: MTN MoMo, Telecel Cash, AT Money, Visa, Mastercard, Bank Transfer. Also: Wallet & WhatsApp Manual MoMo to 0532946673.</span></div>
+  <div class="faq-item" onclick="toggleFaq(this)"><b>What is Voice Minutes? +</b><span style="display:none;font-size:14px;color:#666">Voice Minutes = Call minutes / Voicemail minutes. Buy 50, 100, 200 Mins and call any network.</span></div>
+  <div class="faq-item" onclick="toggleFaq(this)"><b>Do bundles expire? +</b><span style="display:none;font-size:14px;color:#666">No. All data bundles are Non-Expiry.</span></div>
+</div>
+
+<div class="container" id="support">
+  <div class="wallet" style="text-align:center">
+    <h3>Need Help? We Are Online 24/7</h3>
+    <p style="font-size:14px;color:#666">WhatsApp: 0532946673 • Email: admin@aliedong26.com • Kumasi, Ghana</p>
+    <textarea id="supportMsg" placeholder="Type your message..."></textarea>
+    <button onclick="sendSupport()">Send to WhatsApp Support</button>
+  </div>
+</div>
+</div>
+
+<footer>
+  <p><b>Aliedong@26 - aliedong26.com</b> - Data • Airtime • Voice • SMS • BECE & WASSCE Checker • SELL Hub</p>
+  <p style="font-size:13px;opacity:.8;margin-top:8px">MoMo & WhatsApp: 0532946673 | Email: admin@aliedong26.com | Kumasi, Ghana</p>
+  <p style="font-size:12px;opacity:.6;margin-top:10px">© 2026 Aliedong@26. All rights reserved. #1 Payment: Paystack - MTN MoMo, Telecel Cash, AT Money, Visa, Mastercard, Bank Transfer.</p>
+</footer>
+
+<div class="modal" id="authModal"><div class="modal-box">
+  <h2 id="authTitle">Login to Aliedong@26</h2>
+  <div id="signupFields" style="display:none"><input type="text" id="regName" placeholder="Full Name"><input type="tel" id="regPhone" placeholder="Phone Number"></div>
+  <input type="email" id="authEmail" placeholder="Email Address"><input type="password" id="authPass" placeholder="Password">
+  <button class="btn-dark" id="authActionBtn" onclick="handleAuth()">Login</button>
+  <button class="btn-grey" onclick="closeModal('authModal')">Cancel</button>
+  <p style="text-align:center;margin-top:12px;font-size:14px" id="authSwitchText"></p>
+  <p style="text-align:center;font-size:12px;color:#888;margin-top:10px">Demo Admin: admin@aliedong26.com / admin123</p>
+</div></div>
+
+<!-- ORDER - PAYSTACK IS #1 -->
+<div class="modal" id="orderModal"><div class="modal-box">
+  <h3 id="modalTitle">Buy</h3><p id="modalDesc" style="color:#666;font-size:14px"></p>
+  <label>Recipient Number</label>
+  <input type="tel" id="buyerNumber" placeholder="Recipient Number e.g. 0532946673">
+  <label>Your Email (for Checker PIN / Receipt)</label>
+  <input type="email" id="buyerEmail" placeholder="Your Email for Receipt">
+  <label>Quantity</label>
+  <input type="number" id="orderQty" value="1" min="1" max="10" onchange="updateOrderTotal()">
+  <p style="font-size:13px">Total: <b>GH₵ <span id="orderTotal">0</span></b> <span id="qtyHint"></span></p>
+  <label>Payment Method — #1 Paystack (Default)</label>
+  <select id="payMethod" onchange="showPayHint()">
+    <option value="momo">1. 🟡 MTN MoMo - Paystack Auto (Like Betting) - #1</option>
+    <option value="telecel">2. 🔴 Telecel Cash - Paystack Auto</option>
+    <option value="atmoney">3. 🔵 AT Money (AirtelTigo) - Paystack Auto</option>
+    <option value="card">4. 💳 Bank Card / Transfer - Visa / Mastercard - Paystack</option>
+    <option value="wallet">5. 💰 Wallet - 0 Fee</option>
+    <option value="whatsapp">6. 💬 WhatsApp - Manual MoMo to 0532946673 (0 Fee)</option>
+  </select>
+  <div class="pay-row" id="payChips">
+    <span class="pay-chip active" onclick="setPay('momo',this)">1. 🟡 MTN MoMo - Paystack</span>
+    <span class="pay-chip" onclick="setPay('telecel',this)">2. 🔴 Telecel Cash</span>
+    <span class="pay-chip" onclick="setPay('atmoney',this)">3. 🔵 AT Money</span>
+    <span class="pay-chip" onclick="setPay('card',this)">4. 💳 Card / Bank</span>
+    <span class="pay-chip" onclick="setPay('wallet',this)">5. 💰 Wallet</span>
+    <span class="pay-chip" onclick="setPay('whatsapp',this)">6. 💬 WhatsApp</span>
+  </div>
+  <div class="settings-box" id="payHint">🟡 MTN MoMo - Paystack #1: You will get a prompt on your MTN phone to approve. Auto - like betting sites. Fee 1.95%.</div>
+  <div class="settings-box">🔒 Secure: You will be charged GH₵ <b id="payAmount">0</b>. For Checker, PIN + Serial sent via SMS & Email instantly.</div>
+  <button class="btn-blue" onclick="placeOrder()">💳 Pay Now with Paystack</button>
+  <button class="btn-grey" onclick="closeModal('orderModal')">Cancel</button>
+</div></div>
+
+<div class="modal" id="profileModal"><div class="modal-box">
+  <div class="profile-head"><div class="profile-avatar" id="profileAvatar">A</div><h2 id="profileName">Guest</h2><p id="profileEmail" style="color:#666;font-size:13px"></p></div>
+  <div class="settings-box">💰 Wallet: <b id="profileWallet">GH₵ 0.00</b> | Points: <b id="profilePoints">0</b></div>
+  <label>Full Name</label><input type="text" id="editName">
+  <label>Phone</label><input type="tel" id="editPhone">
+  <label>New Password</label><input type="password" id="editPass" placeholder="New password">
+  <button class="btn-dark" onclick="saveProfile()">Save Profile</button>
+  <div style="margin-top:15px"><div class="profile-item"><span>My Orders</span><b id="profileOrdersCount">0</b></div><div class="profile-item"><span>Total Spent</span><b id="profileSpent">GH₵ 0</b></div><div class="profile-item"><span>Member Since</span><b id="profileSince">2026</b></div><div class="profile-item"><span>Referral Code</span><b>ALIEDONG26</b></div><div class="profile-item"><span>My Hub</span><b id="profileHub">None - Create One</b></div></div>
+  <button class="btn-green" onclick="closeModal('profileModal');openDashboard()">View My Orders</button>
+  <button class="btn-grey" onclick="closeModal('profileModal')">Close</button>
+  <button onclick="logout()" style="background:#e60000;color:#fff">Logout</button>
+</div></div>
+
+<div class="modal" id="hubDashModal"><div class="modal-box" style="max-width:700px">
+  <h2>🏪 My Hub Dashboard - Fix Your Prices</h2>
+  <p style="font-size:13px;color:#666" id="hubDashInfo"></p>
+  <label>Hub Name</label><input type="text" id="hubDashName">
+  <label>Your WhatsApp</label><input type="text" id="hubDashPhone">
+  <label>Your Profit on Every Sale (GH₵)</label><input type="number" id="hubDashMarkup" value="1">
+  <div id="hubPriceList" style="margin:12px 0"></div>
+  <button class="btn-dark" onclick="saveHubPrices()">Save My Hub Prices</button>
+  <button class="btn-green" onclick="copyHubLink()">Copy My Hub Link</button>
+  <button class="btn-grey" onclick="closeModal('hubDashModal')">Close</button>
+</div></div>
+
+<div class="modal" id="notifModal"><div class="modal-box"><h2>🔔 Notifications</h2><div id="notifList"></div><button class="btn-grey" onclick="closeModal('notifModal');clearNotifs()">Clear All</button></div></div>
+
+<div class="modal" id="dashModal"><div class="modal-box" style="max-width:850px">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="dashTitle">My Dashboard</h2><button onclick="closeModal('dashModal')" style="width:auto;padding:8px 14px;background:#eee">X</button></div>
+  <p id="dashWelcome" style="color:#666;font-size:14px"></p>
+  <div id="adminSection" style="display:none">
+    <div class="admin-stats"><div class="stat"><b id="statSales">GH₵ 0</b>Total Sales</div><div class="stat"><b id="statOrders">0</b>Total Orders</div><div class="stat"><b id="statUsers">0</b>Total Users</div><div class="stat"><b id="statPending">0</b>Pending</div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
+      <button onclick="showPriceEditor()" style="width:auto;background:#ffc107;color:#000;padding:10px 16px;border:none;border-radius:8px;font-weight:800;cursor:pointer">✏️ Edit Prices</button>
+      <button onclick="showSettings()" style="width:auto;background:#0d3aa8;color:#fff;padding:10px 16px;border:none;border-radius:8px;font-weight:800;cursor:pointer">⚙️ Settings - #1 Paystack</button>
+      <button onclick="exportOrders()" style="width:auto;background:#25D366;color:#fff;padding:10px 16px;border:none;border-radius:8px;font-weight:800;cursor:pointer">📥 Download Orders</button>
+      <button onclick="openProfile()" style="width:auto;background:#000;color:#ffc107;padding:10px 16px;border:none;border-radius:8px;font-weight:800;cursor:pointer">👤 My Profile</button>
+    </div>
+    <div id="priceEditor" style="display:none;background:#fff;padding:18px;border-radius:12px;border:2px dashed #ffc107;margin:15px 0"><h3>✏️ Edit Prices</h3><div id="priceList"></div><button class="btn-dark" onclick="savePrices()">Save All Prices</button></div>
+    <div id="settingsPanel" style="display:none;background:#f9f9f9;padding:18px;border-radius:12px;margin:15px 0"><h3>⚙️ Settings - #1 Paystack</h3><label>Paystack Public Key - #1 Payment (For MTN / Telecel / AT / Card)</label><input type="text" id="setPaystack" placeholder="pk_live_... or pk_test_..."><label>SMS API Key</label><input type="text" id="setSmsKey" placeholder="Your SMS API Key"><label>MoMo Number</label><input type="text" id="setMomo" placeholder="0532946673"><label>WhatsApp</label><input type="text" id="setWhatsapp" placeholder="233532946673"><button class="btn-blue" onclick="saveSettings()">Save Settings</button><p style="font-size:12px;color:#666;margin-top:8px">Paystack is #1: One key handles MTN MoMo, Telecel Cash, AT Money, Visa, Mastercard, Bank Transfer.</p></div>
+    <h3>All Orders (Admin)</h3>
+  </div>
+  <div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Date</th><th>Service</th><th>Item</th><th>Number / Email</th><th>Qty</th><th>Price</th><th>Hub</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead><tbody id="orderTable"></tbody></table></div>
+  <p id="noOrders" style="text-align:center;padding:15px;color:#888">No orders yet.</p>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_CONFIG = {paystackKey:"YOUR_PAYSTACK_PUBLIC_KEY",smsApiKey:"YOUR_ARKESEL_API_KEY",momoNumber:"0532946673",whatsapp:"233532946673",adminPhone:"0532946673",adminEmail:"admin@aliedong26.com"};
+let config = JSON.parse(localStorage.getItem('aliedong26_config')||'null') || {...DEFAULT_CONFIG};
+function saveConfig(){ localStorage.setItem('aliedong26_config', JSON.stringify(config)); }
+let services = JSON.parse(localStorage.getItem('aliedong26_services')||'null') || {
+  Data: { mtn: [{size:"1 GB", price:4.50, cls:"mtn"}, {size:"2 GB", price:8.80, cls:"mtn"},{size:"5 GB", price:21.00, cls:"mtn"}, {size:"10 GB", price:40.00, cls:"mtn"},{size:"15 GB", price:58.00, cls:"mtn"}, {size:"20 GB", price:75.00, cls:"mtn"},{size:"50 GB", price:180.00, cls:"mtn"}, {size:"100 GB", price:340.00, cls:"mtn"}],
+    telecel: [{size:"5 GB", price:28.00, cls:"telecel"}, {size:"10 GB", price:50.00, cls:"telecel"},{size:"20 GB", price:95.00, cls:"telecel"}, {size:"50 GB", price:220.00, cls:"telecel"}],
+    at: [{size:"2 GB", price:10.00, cls:"at"}, {size:"5 GB", price:22.00, cls:"at"},{size:"10 GB", price:42.00, cls:"at"}, {size:"20 GB", price:80.00, cls:"at"}] },
+  Airtime: { mtn: [{size:"GH₵ 5 Airtime", price:5, cls:"airtime"},{size:"GH₵ 10 Airtime", price:10, cls:"airtime"},{size:"GH₵ 20 Airtime", price:20, cls:"airtime"},{size:"GH₵ 50 Airtime", price:50, cls:"airtime"},{size:"GH₵ 100 Airtime", price:100, cls:"airtime"}],
+    telecel: [{size:"GH₵ 5 Airtime", price:5, cls:"airtime"},{size:"GH₵ 20 Airtime", price:20, cls:"airtime"},{size:"GH₵ 50 Airtime", price:50, cls:"airtime"}],
+    at: [{size:"GH₵ 10 Airtime", price:10, cls:"airtime"},{size:"GH₵ 30 Airtime", price:30, cls:"airtime"},{size:"GH₵ 50 Airtime", price:50, cls:"airtime"}] },
+  Voice: { mtn: [{size:"50 Mins - Voice / Voicemail", price:6, cls:"voice"},{size:"100 Mins - Voice / Voicemail", price:11, cls:"voice"},{size:"200 Mins - Voice / Voicemail", price:20, cls:"voice"},{size:"500 Mins - Voice / Voicemail", price:45, cls:"voice"}],
+    telecel: [{size:"50 Mins - Voice", price:6, cls:"voice"},{size:"100 Mins - Voice", price:11, cls:"voice"},{size:"200 Mins - Voice", price:20, cls:"voice"}],
+    at: [{size:"50 Mins - Voice", price:6, cls:"voice"},{size:"100 Mins - Voice", price:11, cls:"voice"}] },
+  SMS: { mtn: [{size:"100 SMS", price:12, cls:"sms"},{size:"500 SMS", price:50, cls:"sms"},{size:"1000 SMS", price:90, cls:"sms"}],
+    telecel: [{size:"100 SMS", price:12, cls:"sms"},{size:"500 SMS", price:50, cls:"sms"}],
+    at: [{size:"100 SMS", price:11, cls:"sms"},{size:"500 SMS", price:48, cls:"sms"}] },
+  BECE: { mtn: [{size:"1x BECE Checker PIN", price:15, cls:"checker"},{size:"2x BECE Checker PINs", price:28, cls:"checker"},{size:"3x BECE Checker PINs", price:42, cls:"checker"}],
+    telecel: [{size:"1x BECE Checker PIN", price:15, cls:"checker"}],
+    at: [{size:"1x BECE Checker PIN", price:15, cls:"checker"}] },
+  WASSCE: { mtn: [{size:"1x WASSCE Checker PIN", price:20, cls:"checker"},{size:"2x WASSCE Checker PINs", price:38, cls:"checker"},{size:"3x WASSCE Checker PINs", price:55, cls:"checker"}],
+    telecel: [{size:"1x WASSCE Checker PIN", price:20, cls:"checker"}],
+    at: [{size:"1x WASSCE Checker PIN", price:20, cls:"checker"}] },
+  TV: { mtn: [{size:"GOtv Smallie", price:35, cls:"at"},{size:"DSTV Access", price:55, cls:"at"},{size:"DSTV Compact", price:105, cls:"at"}],
+    telecel: [{size:"GOtv Smallie", price:35, cls:"at"}],
+    at: [{size:"GOtv Smallie", price:35, cls:"at"}] },
+  Electricity: { mtn: [{size:"ECG GH₵ 20", price:20, cls:"at"},{size:"ECG GH₵ 50", price:50, cls:"at"},{size:"ECG GH₵ 100", price:100, cls:"at"}],
+    telecel: [{size:"ECG GH₵ 50", price:50, cls:"at"}],
+    at: [{size:"ECG GH₵ 50", price:50, cls:"at"}] }
+};
+let currentService='Data', currentNetwork='mtn';
+let users = JSON.parse(localStorage.getItem('aliedong26_users')||'[]');
+let orders = JSON.parse(localStorage.getItem('aliedong26_orders')||'[]');
+let notifs = JSON.parse(localStorage.getItem('aliedong26_notifs')||'[]');
+let hubs = JSON.parse(localStorage.getItem('aliedong26_hubs')||'[]');
+let currentUser = JSON.parse(localStorage.getItem('aliedong26_current')||'null');
+let currentBundle = {}; let authMode = 'login';
+let urlHub = new URLSearchParams(window.location.search).get('hub');
+if(urlHub){ document.getElementById('hubNote').style.display='block'; document.getElementById('hubNote').innerText='🏪 You are buying from Hub: '+urlHub+' - Retailer price included.'; }
+if(!users.find(u=>u.email==='admin@aliedong26.com')){ users.push({name:'Admin', email:'admin@aliedong26.com', pass:'admin123', phone:'0532946673', role:'admin', wallet:0, points:0, joined:'2026-01-01'}); localStorage.setItem('aliedong26_users', JSON.stringify(users)); }
+function showToast(msg){ const t=document.getElementById('toast'); t.innerText=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',3500); }
+function showPage(p){ window.scrollTo({top:0,behavior:'smooth'}); }
+function toggleDark(){ document.body.classList.toggle('dark'); showToast(document.body.classList.contains('dark')?'Dark Mode ON':'Light Mode ON'); }
+function toggleFaq(el){ const s=el.querySelector('span'); s.style.display=s.style.display==='none'?'block':'none'; }
+function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+function addNotif(text){ notifs.unshift({text, date:new Date().toLocaleString()}); localStorage.setItem('aliedong26_notifs',JSON.stringify(notifs)); updateNotifCount(); }
+function updateNotifCount(){ document.getElementById('notifCount').innerText = notifs.length; document.getElementById('notifCount').style.display = notifs.length?'flex':'none'; }
+function openNotifications(){ document.getElementById('notifList').innerHTML = notifs.length ? notifs.map(n=>`<div style="padding:10px;border-bottom:1px solid #eee;font-size:14px"><b>${n.text}</b><br><small style="color:#888">${n.date}</small></div>`).join('') : '<p style="color:#888;text-align:center">No notifications yet.</p>'; document.getElementById('notifModal').style.display='flex'; }
+function clearNotifs(){ notifs=[]; localStorage.setItem('aliedong26_notifs',JSON.stringify(notifs)); updateNotifCount(); openNotifications(); }
+updateNotifCount();
+function copyRefer(){ navigator.clipboard.writeText(document.getElementById('referLink').value); showToast('Referral link copied!'); }
+function sendSupport(){ const m=document.getElementById('supportMsg').value; if(!m) return alert('Type your message'); window.open(`https://wa.me/233532946673?text=${encodeURIComponent('Hello Aliedong@26 Support: '+m)}`,'_blank'); }
+function fundWallet(){ const amt=document.getElementById('walletAmount').value; const ph=document.getElementById('walletPhone').value; if(!amt||!ph) return alert('Enter phone and amount'); if(confirm(`Fund wallet with GH₵ ${amt} from ${ph}?`)){ if(currentUser){ currentUser.wallet=(currentUser.wallet||0)+parseFloat(amt); localStorage.setItem('aliedong26_current',JSON.stringify(currentUser)); users=users.map(u=>u.email===currentUser.email?currentUser:u); localStorage.setItem('aliedong26_users',JSON.stringify(users)); updateWalletDisplay(); } addNotif(`Wallet funded GH₵ ${amt}`); showToast(`Wallet funded GH₵ ${amt}`); } }
+function updateWalletDisplay(){ const bal = currentUser ? (currentUser.wallet||0) : 0; document.getElementById('walletBalance').innerText = 'GH₵ '+bal.toFixed(2); document.getElementById('profileWallet').innerText = 'GH₵ '+bal.toFixed(2); document.getElementById('profilePoints').innerText = currentUser ? (currentUser.points||0) : 0; let hub=JSON.parse(localStorage.getItem('aliedong26_myhub')||'null'); if(hub) document.getElementById('profileHub').innerText=hub.name+' (+GH₵'+hub.markup+')'; }
+function setService(s){ currentService=s; document.querySelectorAll('.service-tabs button').forEach(b=>b.classList.toggle('active', b.innerText.includes(s))); let titles={Data:'📶 Data Bundles',Airtime:'📞 Airtime Top-Up',Voice:'🎙️ Voice Minutes - Voicemail / Calls',SMS:'💬 Bulk SMS Bundles',BECE:'🎓 BECE Checker PINs',WASSCE:'🎓 WASSCE Checker PINs',TV:'📺 TV Subscription',Electricity:'💡 Electricity - ECG'}; document.getElementById('serviceTitle').innerText=titles[s]||s; document.getElementById('networkTabs').style.display=(s==='BECE'||s==='WASSCE')?'none':'flex'; renderBundles(); }
+function showNetwork(net,btn){ currentNetwork=net; document.querySelectorAll('#networkTabs .tab').forEach(t=>t.classList.remove('active')); if(btn) btn.classList.add('active'); renderBundles(); }
+function getHubMarkup(){ let hub=JSON.parse(localStorage.getItem('aliedong26_myhub')||'null'); return hub?Number(hub.markup||0):0; }
+function renderBundles(){
+  let data = services[currentService];
+  ['mtn','telecel','at','all'].forEach(n=>{
+    let el=document.getElementById(n+'-grid'); if(!el) return;
+    if(currentService==='BECE'||currentService==='WASSCE'){ el.style.display = n==='mtn'?'grid':'none'; }
+    else { el.style.display = (currentNetwork===n || (currentNetwork==='all' && n==='all') || (currentNetwork!=='all' && n===currentNetwork)) ? 'grid' : 'none'; }
+    let markup=getHubMarkup();
+    if(n==='all' && currentService!=='BECE' && currentService!=='WASSCE'){
+      let all=[]; for(let net in data){ data[net].forEach((b,idx)=>all.push({net,b,idx})); }
+      el.innerHTML = all.map(f=>`<div class="card ${f.b.cls}"><p>${currentService} • ${f.net.toUpperCase()} ${markup?`• Hub +GH₵${markup}`:''}</p><h3>${f.b.size}</h3><div class="price">GH₵ ${(Number(f.b.price)+markup).toFixed(2)}</div><p>Instant Delivery</p><button class="buy-btn" onclick="openModal('${f.net}',${f.idx})">Buy Now</button></div>`).join('');
+    } else if(data[n]){
+      el.innerHTML = data[n].map((b,idx)=>`<div class="card ${b.cls}">${idx<2?'<span class="hot">HOT</span>':''}<p>${currentService} • ${n.toUpperCase()} ${markup?`• Hub +GH₵${markup}`:''}</p><h3>${b.size}</h3><div class="price">GH₵ ${(Number(b.price)+markup).toFixed(2)}</div><p>${currentService==='BECE'||currentService==='WASSCE'?'Instant PIN via SMS + Email':currentService==='Voice'?'Voice / Voicemail Minutes':'Instant Delivery • SMS Alert'}</p><button class="buy-btn" onclick="openModal('${n}',${idx})">Buy Now</button></div>`).join('');
+    }
+  });
+  document.getElementById('liveOrders').innerText = orders.length;
+  document.getElementById('liveUsers').innerText = users.length;
+  document.getElementById('liveHubs').innerText = hubs.length;
+}
+renderBundles();
+function searchBundles(){ const q=document.getElementById('searchInput').value.toLowerCase().trim(); if(!q){ renderBundles(); return; } if(q.includes('bece')){ setService('BECE'); return; } if(q.includes('wassce')||q.includes('waec')){ setService('WASSCE'); return; } if(q.includes('airtime')){ setService('Airtime'); return; } if(q.includes('voice')||q.includes('voicemail')||q.includes('minutes')||q.includes('mins')){ setService('Voice'); return; } if(q.includes('sms')){ setService('SMS'); return; } if(q.includes('hub')||q.includes('sell')){ scrollToId('sellHub'); return; } setService('Data'); }
+function showAuth(mode){ authMode=mode; document.getElementById('authModal').style.display='flex'; document.getElementById('authTitle').innerText = mode==='login' ? 'Login to Aliedong@26' : 'Create Aliedong@26 Account'; document.getElementById('authActionBtn').innerText = mode==='login' ? 'Login' : 'Sign Up'; document.getElementById('signupFields').style.display = mode==='signup' ? 'block' : 'none'; document.getElementById('authSwitchText').innerHTML = mode==='login' ? `Don't have an account? <span class="auth-link" onclick="showAuth('signup')">Sign Up</span>` : `Already have an account? <span class="auth-link" onclick="showAuth('login')">Login</span>`; }
+function handleAuth(){ const email=document.getElementById('authEmail').value.trim().toLowerCase(); const pass=document.getElementById('authPass').value; if(!email||!pass){ alert('Fill email and password'); return; } if(authMode==='signup'){ const name=document.getElementById('regName').value.trim(); const phone=document.getElementById('regPhone').value.trim(); if(!name||!phone){ alert('Fill name and phone'); return; } if(users.find(u=>u.email===email)){ alert('Account exists. Login.'); showAuth('login'); return; } const nu={name,email,pass,phone,role:'user',wallet:0,points:10,joined:new Date().toLocaleDateString()}; users.push(nu); localStorage.setItem('aliedong26_users',JSON.stringify(users)); currentUser=nu; localStorage.setItem('aliedong26_current',JSON.stringify(nu)); sendSMS(phone, `Welcome to Aliedong@26, ${name}! Buy Data, Airtime, Voice, SMS, BECE & WASSCE Checker at aliedong26.com`); addNotif(`Welcome, ${name}! You got 10 points.`); alert('Welcome! Account created.'); } else { const found=users.find(u=>u.email===email && u.pass===pass); if(!found){ alert('Wrong email or password'); return; } currentUser=found; localStorage.setItem('aliedong26_current',JSON.stringify(found)); addNotif(`Welcome back, ${found.name}`); alert(`Welcome back, ${found.name}!`); } closeModal('authModal'); updateNav(); }
+function logout(){ currentUser=null; localStorage.removeItem('aliedong26_current'); updateNav(); showToast('Logged out'); }
+function updateNav(){ const logged=!!currentUser; document.getElementById('loginBtn').style.display=logged?'none':'block'; document.getElementById('signupBtn').style.display=logged?'none':'block'; document.getElementById('logoutBtn').style.display=logged?'block':'none'; document.getElementById('navDashboard').style.display=logged?'block':'none'; document.getElementById('navProfile').style.display=logged?'block':'none'; document.getElementById('navUser').innerText=logged?`Hi, ${currentUser.name.split(' ')[0]}`:''; updateWalletDisplay(); if(logged) document.getElementById('referLink').value=`https://aliedong26.com?ref=${currentUser.name.replace(/\s/g,'')}`; }
+updateNav();
+function createHub(){
+  let name=document.getElementById('hubName').value.trim();
+  let phone=document.getElementById('hubPhone').value.trim();
+  let markup=Number(document.getElementById('hubMarkup').value||1);
+  if(!name||!phone) return alert('Enter Hub Name and WhatsApp Number');
+  let link='https://aliedong26.com?hub='+name.replace(/\s/g,'');
+  let hub={name,phone,markup,link,sales:0,earnings:0};
+  localStorage.setItem('aliedong26_myhub', JSON.stringify(hub));
+  hubs.push(hub); localStorage.setItem('aliedong26_hubs', JSON.stringify(hubs));
+  document.getElementById('hubResult').innerText='Hub Created! '+name+' - You earn GH₵ '+markup+' on every sale.';
+  document.getElementById('myHubBox').style.display='block';
+  document.getElementById('myHubName').innerText=name+' ('+phone+')';
+  document.getElementById('myHubLink').innerText=link;
+  document.getElementById('myHubProfit').innerText=markup;
+  document.getElementById('myHubSales').innerText=0;
+  document.getElementById('myHubEarnings').innerText='0.00';
+  showToast('Your Hub Created!'); renderBundles(); updateWalletDisplay();
+}
+function copyHubLink(){ let hub=JSON.parse(localStorage.getItem('aliedong26_myhub')||'{}'); if(hub.link){ navigator.clipboard.writeText(hub.link); showToast('Hub link copied! Share it.'); } else alert('Create your hub first'); }
+function openHubDashboard(){
+  let hub=JSON.parse(localStorage.getItem('aliedong26_myhub')||'null');
+  if(!hub){ alert('Create your hub first'); scrollToId('sellHub'); return; }
+  document.getElementById('hubDashName').value=hub.name;
+  document.getElementById('hubDashPhone').value=hub.phone;
+  document.getElementById('hubDashMarkup').value=hub.markup;
+  document.getElementById('hubDashInfo').innerText='Hub: '+hub.name+' | Link: '+hub.link+' | Sales: '+hub.sales+' | Earnings: GH₵ '+hub.earnings;
+  let html='<h4>Your Prices Preview (Our Price + Your Profit)</h4>';
+  for(let srv in services){ html+=`<b>${srv}</b><br>`; for(let net in services[srv]){ services[srv][net].slice(0,2).forEach(b=>{ html+=`<div class="price-row"><span>${net.toUpperCase()} - ${b.size}</span><span>Our: GH₵ ${b.price} → Your: GH₵ ${(Number(b.price)+Number(hub.markup)).toFixed(2)}</span></div>`; }); } }
+  document.getElementById('hubPriceList').innerHTML=html;
+  document.getElementById('hubDashModal').style.display='flex';
+}
+function saveHubPrices(){
+  let hub=JSON.parse(localStorage.getItem('aliedong26_myhub')||'{}');
+  hub.name=document.getElementById('hubDashName').value||hub.name;
+  hub.phone=document.getElementById('hubDashPhone').value||hub.phone;
+  hub.markup=Number(document.getElementById('hubDashMarkup').value||1);
+  hub.link='https://aliedong26.com?hub='+hub.name.replace(/\s/g,'');
+  localStorage.setItem('aliedong26_myhub', JSON.stringify(hub));
+  showToast('Hub prices saved! Your price = Our price + GH₵ '+hub.markup); closeModal('hubDashModal'); renderBundles(); updateWalletDisplay();
+}
+function openProfile(){ if(!currentUser){ showAuth('login'); return; } document.getElementById('profileName').innerText=currentUser.name; document.getElementById('profileEmail').innerText=currentUser.email+' • '+currentUser.phone; document.getElementById('profileAvatar').innerText=currentUser.name.charAt(0).toUpperCase(); document.getElementById('editName').value=currentUser.name; document.getElementById('editPhone').value=currentUser.phone; const myOrders=orders.filter(o=>o.email===currentUser.email); document.getElementById('profileOrdersCount').innerText=myOrders.length; document.getElementById('profileSpent').innerText='GH₵ '+myOrders.reduce((s,o)=>s+Number(o.price),0).toFixed(2); document.getElementById('profileSince').innerText=currentUser.joined||'2026'; document.getElementById('referEarn').innerText='GH₵ '+((currentUser.points||0)*0.1).toFixed(2); document.getElementById('referCount').innerText=Math.floor((currentUser.points||0)/10); updateWalletDisplay(); document.getElementById('profileModal').style.display='flex'; }
+function saveProfile(){ const name=document.getElementById('editName').value.trim(); const phone=document.getElementById('editPhone').value.trim(); const newPass=document.getElementById('editPass').value; if(!name||!phone) return alert('Fill name and phone'); currentUser.name=name; currentUser.phone=phone; if(newPass) currentUser.pass=newPass; localStorage.setItem('aliedong26_current',JSON.stringify(currentUser)); users=users.map(u=>u.email===currentUser.email?currentUser:u); localStorage.setItem('aliedong26_users',JSON.stringify(users)); addNotif('Profile updated'); showToast('Profile saved!'); updateNav(); closeModal('profileModal'); }
+async function sendSMS(to, message){ console.log(`SMS to ${to}: ${message}`); if(!config.smsApiKey || config.smsApiKey==="YOUR_ARKESEL_API_KEY"){ return {success:true, demo:true}; } try{ const res = await fetch(`https://sms.arkesel.com/api/v2/sms/send`, {method:'POST', headers:{'api-key': config.smsApiKey, 'Content-Type':'application/json'}, body: JSON.stringify({sender:'Aliedong@26', message, recipients:[to]})}); return await res.json(); }catch(e){ return {success:false}; } }
+// --- PAYSTACK IS #1 ---
+function setPay(method, el){
+  document.getElementById('payMethod').value = method;
+  document.querySelectorAll('.pay-chip').forEach(c=>c.classList.remove('active'));
+  if(el) el.classList.add('active');
+  showPayHint();
+}
+function showPayHint(){
+  let m=document.getElementById('payMethod').value;
+  let hints={
+    momo:'🟡 #1 MTN MoMo - Paystack: You will get a prompt on your MTN phone to approve. Auto - like betting sites. Fee 1.95%.',
+    telecel:'🔴 Telecel Cash - Paystack: You will get a prompt on your Telecel phone to approve. Auto. Fee 1.95%.',
+    atmoney:'🔵 AT Money - Paystack: You will get a prompt on your AirtelTigo phone to approve. Auto. Fee 1.95%.',
+    card:'💳 Bank Card / Transfer - Paystack: Pay with Visa, Mastercard or Bank Transfer. Secure. Fee ~3%.',
+    wallet:'💰 Wallet: Pay from your wallet balance. 0 fee. Instant.',
+    whatsapp:'💬 WhatsApp: Send MoMo manually to 0532946673, then send screenshot on WhatsApp. 0 fee. We deliver in 5 mins.'
+  };
+  document.getElementById('payHint').innerText=hints[m]||hints.momo;
+  document.querySelectorAll('.pay-chip').forEach(c=>c.classList.remove('active'));
+  let map={momo:0,telecel:1,atmoney:2,card:3,wallet:4,whatsapp:5};
+  let chips=document.querySelectorAll('.pay-chip');
+  if(chips[map[m]]) chips[map[m]].classList.add('active');
+}
+function openModal(net, idx){ const b = services[currentService][net][idx]; let markup=getHubMarkup(); let finalPrice=parseFloat(b.price)+markup; currentBundle={service:currentService, net, size:b.size, basePrice:parseFloat(b.price), markup, price:finalPrice}; document.getElementById('modalTitle').innerText=`${currentService} - ${b.size}`; let desc=`Price: GH₵ ${finalPrice.toFixed(2)} • Instant Delivery • Pay with Paystack #1`; if(markup) desc+=` (Includes Hub Profit GH₵ ${markup})`; if(currentService==='BECE'||currentService==='WASSCE') desc=`${currentService} Checker PIN • Price: GH₵ ${finalPrice.toFixed(2)} • PIN + Serial sent via SMS & Email. Use at eresults.waecgh.org`; if(currentService==='Airtime') desc=`Airtime Top-Up • GH₵ ${finalPrice.toFixed(2)} • Instant to recipient • Pay with Paystack #1`; if(currentService==='Voice') desc=`Voice Minutes • ${b.size} • GH₵ ${finalPrice.toFixed(2)} • For calls & voicemail`; if(currentService==='SMS') desc=`Bulk SMS • ${b.size} • GH₵ ${finalPrice.toFixed(2)}`; document.getElementById('modalDesc').innerText=desc; document.getElementById('orderLabel1').innerText=(currentService==='BECE'||currentService==='WASSCE')?'Phone (for SMS PIN)':(currentService==='Electricity'?'Meter Number':(currentService==='TV'?'Smart Card / IUC Number':'Recipient Number')); document.getElementById('orderQty').value=1; updateOrderTotal(); if(currentUser){ document.getElementById('buyerNumber').value=currentUser.phone||''; document.getElementById('buyerEmail').value=currentUser.email||''; } document.getElementById('payMethod').value='momo'; document.getElementById('orderModal').style.display='flex'; showPayHint(); }
+function updateOrderTotal(){ let qty=Number(document.getElementById('orderQty').value||1); let total=(currentBundle.price||0)*qty; document.getElementById('orderTotal').innerText=total.toFixed(2); document.getElementById('payAmount').innerText=total.toFixed(2); document.getElementById('qtyHint').innerText = (currentBundle.service==='BECE'||currentBundle.service==='WASSCE')?` = ${qty} PIN(s)` : ''; }
+function placeOrder(){
+  const num=document.getElementById('buyerNumber').value.trim();
+  const email=document.getElementById('buyerEmail').value.trim() || (currentUser?currentUser.email:'guest@aliedong26.com');
+  const method=document.getElementById('payMethod').value;
+  let qty=Number(document.getElementById('orderQty').value||1);
+  let total=currentBundle.price*qty;
+  if(!num){ alert('Enter recipient number'); return; }
+  if(method==='momo'){ payWithPaystack(email, total, num, qty, ['mobile_money'], 'MTN MoMo - Paystack #1'); }
+  else if(method==='telecel'){ payWithPaystack(email, total, num, qty, ['mobile_money'], 'Telecel Cash - Paystack'); }
+  else if(method==='atmoney'){ payWithPaystack(email, total, num, qty, ['mobile_money'], 'AT Money - Paystack'); }
+  else if(method==='card'){ payWithPaystack(email, total, num, qty, ['card','bank_transfer'], 'Bank Card / Transfer - Paystack'); }
+  else if(method==='whatsapp'){
+    createOrder(num, email, 'WhatsApp / Manual MoMo 0532946673', 'Pending', qty, total);
+    const msg=`Hello Aliedong@26! I want ${currentBundle.service} ${currentBundle.size} x${qty} for GH₵ ${total}. Recipient: ${num} Email: ${email} Payment: WhatsApp Manual MoMo Hub: ${urlHub||'Main'}`;
+    window.open(`https://wa.me/${config.whatsapp}?text=${encodeURIComponent(msg)}`,'_blank');
+  }
+  else {
+    if(currentUser && (currentUser.wallet||0) < total){ alert('Not enough wallet balance. Fund wallet.'); return; }
+    if(currentUser){ currentUser.wallet-=total; localStorage.setItem('aliedong26_current',JSON.stringify(currentUser)); users=users.map(u=>u.email===currentUser.email?currentUser:u); localStorage.setItem('aliedong26_users',JSON.stringify(users)); updateWalletDisplay(); }
+    createOrder(num, email, 'Wallet (0 Fee)', 'Pending', qty, total);
+  }
+}
+function payWithPaystack(email, amount, recipient, qty, channels, label){
+  if(!config.paystackKey || config.paystackKey==="YOUR_PAYSTACK_PUBLIC_KEY"){
+    const ok = confirm(`DEMO Payment - ${label}\n\nPay GH₵ ${amount} to 0532946673 (Aliedong@26)\n${currentBundle.service} ${currentBundle.size} x${qty}\nRecipient: ${recipient}\nPayment: ${label}\n\nClick OK if you sent ${label}.`);
+    if(ok) createOrder(recipient, email, label+' - Demo', 'Pending', qty, amount);
+    return;
+  }
+  let handler = PaystackPop.setup({key: config.paystackKey, email: email, amount: Math.round(amount*100), currency: 'GHS', channels: channels, ref: 'ALIEDONG26-'+Math.floor(Math.random()*1000000000), callback: function(r){ createOrder(recipient, email, label+' - Paystack '+r.reference, 'Paid', qty, amount); alert(label+' Payment successful! Ref: '+r.reference); }, onClose: function(){ alert(label+' Payment cancelled.'); }});
+  handler.openIframe();
+}
+function genPin(){ return Math.floor(1000000000 + Math.random()*9000000000).toString(); }
+function createOrder(num, email, method, status, qty, total){ const order={id:Date.now(), date:new Date().toLocaleString(), email, name: currentUser?currentUser.name:'Guest', service:currentBundle.service, net:currentBundle.net.toUpperCase(), size:currentBundle.size, number:num, qty:qty||1, price:total||currentBundle.price, hub:urlHub||'Main', hubProfit:(currentBundle.markup||0)*(qty||1), method, status}; if(order.service==='BECE'||order.service==='WASSCE'){ order.pin=genPin(); order.serial='WAEC'+Math.floor(100000+Math.random()*900000); } orders.unshift(order); localStorage.setItem('aliedong26_orders',JSON.stringify(orders)); closeModal('orderModal'); if(currentUser){ currentUser.points=(currentUser.points||0)+5; localStorage.setItem('aliedong26_current',JSON.stringify(currentUser)); users=users.map(u=>u.email===currentUser.email?currentUser:u); localStorage.setItem('aliedong26_users',JSON.stringify(users)); } let smsMsg=`Aliedong@26: Your order for ${order.service} ${order.size} x${order.qty} (GH₵ ${order.price}) via ${method} received. Recipient: ${num}. Delivery in 5 mins.`; if(order.pin) smsMsg=`Aliedong@26: Your ${order.service} Checker PIN: ${order.pin} Serial: ${order.serial}. Check at eresults.waecgh.org. Thank you!`; if(order.service==='Voice') smsMsg=`Aliedong@26: Your Voice Minutes ${order.size} delivered to ${num}. For calls & voicemail. Thank you!`; sendSMS(num, smsMsg); if(config.adminPhone) sendSMS(config.adminPhone, `NEW ORDER Aliedong@26: ${order.service} ${order.size} x${order.qty} for ${num} - GH₵ ${order.price} - ${method} - Hub: ${order.hub}`); addNotif(`Order: ${order.service} ${order.size} for ${num} - GH₵ ${order.price} via ${method}`); renderBundles(); if(currentUser) openDashboard(); else alert('Order saved! '+(order.pin?`Your PIN: ${order.pin} Serial: ${order.serial}`:'SMS sent.')); }
+function openDashboard(){ if(!currentUser){ showAuth('login'); return; } const isAdmin=currentUser.role==='admin'; document.getElementById('dashTitle').innerText=isAdmin?'Admin Dashboard - Aliedong@26':'My Dashboard'; document.getElementById('dashWelcome').innerText=`Logged in as ${currentUser.name} (${currentUser.email}) ${isAdmin?'• ADMIN':''} • Wallet: GH₵ ${(currentUser.wallet||0).toFixed(2)} • Points: ${currentUser.points||0}`; document.getElementById('adminSection').style.display=isAdmin?'block':'none'; const myOrders=isAdmin?orders:orders.filter(o=>o.email===currentUser.email); if(isAdmin){ const total=orders.reduce((s,o)=>s+Number(o.price),0); document.getElementById('statSales').innerText='GH₵ '+total.toFixed(2); document.getElementById('statOrders').innerText=orders.length; document.getElementById('statUsers').innerText=users.length; document.getElementById('statPending').innerText=orders.filter(o=>o.status==='Pending').length; } document.getElementById('noOrders').style.display=myOrders.length?'none':'block'; document.getElementById('orderTable').innerHTML=myOrders.map(o=>`<tr><td>${o.date}</td><td>${o.service||'Data'}</td><td>${o.size}${o.pin?`<br><small style="color:#0d3aa8">PIN: ${o.pin}<br>Serial: ${o.serial}</small>`:''}</td><td>${o.number}<br><small>${o.email}</small></td><td>${o.qty||1}</td><td>GH₵ ${o.price}</td><td>${o.hub||'Main'}</td><td>${o.method}</td><td><span class="badge ${o.status==='Pending'?'badge-pending':'badge-done'}">${o.status}</span></td><td>${isAdmin?`<button onclick="markDone(${o.id})" style="width:auto;padding:6px 10px;background:#25D366;color:#fff;border:none;border-radius:6px;cursor:pointer">Mark Done</button>`:'-'}</td></tr>`).join(''); document.getElementById('dashModal').style.display='flex'; }
+function markDone(id){ const o=orders.find(x=>x.id===id); if(o){ o.status='Completed'; localStorage.setItem('aliedong26_orders',JSON.stringify(orders)); let m=`Aliedong@26: Your ${o.service} ${o.size} DELIVERED to ${o.number}. Thank you!`; if(o.pin) m=`Aliedong@26: Your ${o.service} PIN: ${o.pin} Serial: ${o.serial}. Check at eresults.waecgh.org`; if(o.service==='Voice') m=`Aliedong@26: Your Voice ${o.size} DELIVERED to ${o.number}. Thank you!`; sendSMS(o.number, m); addNotif(`Order delivered to ${o.number}`); alert(`Marked Done. SMS sent.`); } openDashboard(); }
+function exportOrders(){ let csv="Date,Service,Item,Number,Email,Qty,Price,Hub,Method,Status,PIN,Serial\n"; orders.forEach(o=>{ csv+=`"${o.date}",${o.service},${o.size},${o.number},${o.email},${o.qty||1},${o.price},${o.hub||''},${o.method},${o.status},${o.pin||''},${o.serial||''}\n`; }); const blob=new Blob([csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='aliedong26-orders.csv'; a.click(); }
+function showPriceEditor(){ const el=document.getElementById('priceEditor'); el.style.display = el.style.display==='none'?'block':'none'; document.getElementById('settingsPanel').style.display='none'; let html=''; for(let srv in services){ html+=`<h4 style="margin-top:14px">${srv}</h4>`; for(let net in services[srv]){ services[srv][net].forEach((b,idx)=>{ html+=`<div class="price-row"><span>${net.toUpperCase()} - ${b.size}</span><label>GH₵</label><input type="number" step="0.1" id="price-${srv}-${net}-${idx}" value="${b.price}"><button onclick="deleteBundle('${srv}','${net}',${idx})" style="width:auto;padding:6px 10px;background:#e60000;color:#fff;border:none;border-radius:6px;cursor:pointer">Delete</button></div>`; }); } } document.getElementById('priceList').innerHTML=html; }
+function savePrices(){ for(let srv in services){ for(let net in services[srv]){ services[srv][net].forEach((b,idx)=>{ const el=document.getElementById(`price-${srv}-${net}-${idx}`); if(el && el.value) b.price=parseFloat(el.value); }); } } localStorage.setItem('aliedong26_services', JSON.stringify(services)); renderBundles(); alert('Prices saved!'); }
+function deleteBundle(srv, net, idx){ if(!confirm('Delete this item?')) return; services[srv][net].splice(idx,1); localStorage.setItem('aliedong26_services', JSON.stringify(services)); renderBundles(); showPriceEditor(); }
+function showSettings(){ const el=document.getElementById('settingsPanel'); el.style.display=el.style.display==='none'?'block':'none'; document.getElementById('priceEditor').style.display='none'; document.getElementById('setPaystack').value = config.paystackKey==="YOUR_PAYSTACK_PUBLIC_KEY"?'':config.paystackKey; document.getElementById('setSmsKey').value = config.smsApiKey==="YOUR_ARKESEL_API_KEY"?'':config.smsApiKey; document.getElementById('setMomo').value = config.momoNumber; document.getElementById('setWhatsapp').value = config.whatsapp; }
+function saveSettings(){ config.paystackKey=document.getElementById('setPaystack').value || "YOUR_PAYSTACK_PUBLIC_KEY"; config.smsApiKey=document.getElementById('setSmsKey').value || "YOUR_ARKESEL_API_KEY"; config.momoNumber=document.getElementById('setMomo').value || "0532946673"; config.whatsapp=document.getElementById('setWhatsapp').value || "233532946673"; saveConfig(); alert('Settings saved! Paystack #1 is now active.'); }
+(function(){ let h=JSON.parse(localStorage.getItem('aliedong26_myhub')||'null'); if(h){ document.getElementById('myHubBox').style.display='block'; document.getElementById('myHubName').innerText=h.name+' ('+h.phone+')'; document.getElementById('myHubLink').innerText=h.link; document.getElementById('myHubProfit').innerText=h.markup; document.getElementById('hubName').value=h.name; document.getElementById('hubPhone').value=h.phone; document.getElementById('hubMarkup').value=h.markup; } })();
+</script>
+</body>
+</html>
